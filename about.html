@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tentang Kami | Hotel Ocean Eyes</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #e0f7fa, #ffffff);
+      color: #333;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: linear-gradient(to right, #004d73, #007da9);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 28px;
+      color: #ffd700;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      width: 0%;
+      height: 2px;
+      background: #ffd700;
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links .active::after {
+      width: 100%;
+    }
+
+    .about-hero {
+      position: relative;
+      height: 60vh;
+      background: url('hotel_lobby.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+
+    .about-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .about-hero h1 {
+      position: relative;
+      font-size: 48px;
+      font-family: 'Pacifico', cursive;
+      z-index: 1;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      align-items: center;
+      gap: 40px;
+      padding: 60px 20px;
+      background: #ffffff;
+    }
+
+    .story img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .story-text {
+      max-width: 600px;
+    }
+
+    .story-text h2 {
+      color: #004d73;
+      margin-bottom: 20px;
+    }
+
+    .story-text p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #555;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 18px;
+      background: linear-gradient(to right, #004d73, #00bcd4);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover {
+      background: linear-gradient(to right, #00bcd4, #004d73);
+      transform: scale(1.05);
+    }
+
+    .values {
+      background: linear-gradient(to right,#004d73,#007da9);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .values h2 {
+      margin-bottom: 30px;
+    }
+
+    .value-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .value-cards .card {
+      width: 260px;
+      background: white;
+      color: #004d73;
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 30px 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .value-cards .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .value-cards .card i {
+      font-size: 48px;
+      margin-bottom: 15px;
+      color: #00bcd4;
+    }
+
+    .value-cards .card i::before {
+      content: attr(data-emoji);
+    }
+
+    footer {
+      background-color: #004d73;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" data-aos="fade-down">
+    <div class="logo">Ocean Eyes Gandrungmangu</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="booking2.html" class="login-btn">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="about-hero">
+    <h1 data-aos="zoom-out">Tentang Hotel Ocean Eyes</h1>
+  </section>
+
+  <!-- Sejarah -->
+  <section class="story">
+    <img src="proseshotel.jpg" alt="Sejarah Hotel" data-aos="fade-right">
+    <div class="story-text" data-aos="fade-left">
+      <h2>Kenangan dalam Setiap Langkah</h2>
+      <p>Hotel Ocean Eyes berdiri bukan sekadar untuk tempat menginap, tapi untuk menciptakan kenangan. Dibuka pada tahun 2010 di Gandrungmangu, hotel ini lahir dari impian sederhana: menghadirkan pengalaman liburan yang memadukan keindahan alam, layanan tulus, dan kenyamanan kelas dunia di pesisir selatan Jawa.</p>
+      <p>Dari setiap senyum staf kami, hingga suara deburan ombak yang menemani pagi Anda, kami berkomitmen menjadi rumah kedua yang selalu dirindukan.</p>
+      <a href="index.html#fasilitas" class="btn">Lihat Fasilitas</a>
+    </div>
+  </section>
+
+  <!-- Nilai-Nilai -->
+  <section class="values" data-aos="fade-up">
+    <h2>Nilai-Nilai Utama Kami</h2>
+    <div class="value-cards">
+      <div class="card" data-aos="flip-left" data-aos-delay="100">
+        <i data-emoji="🤝"></i>
+        <h3>Keramahan</h3>
+        <p>Kami menyambut setiap tamu dengan hati terbuka dan senyum yang tulus.</p>
+      </div>
+      <div class="card" data-aos="flip-left" data-aos-delay="200">
+        <i data-emoji="🛡️"></i>
+        <h3>Keamanan</h3>
+        <p>Memberikan rasa aman adalah prioritas kami demi ketenangan Anda.</p>
+      </div>
+      <div class="card" data-aos="flip-left" data-aos-delay="300">
+        <i data-emoji="🌿"></i>
+        <h3>Keberlanjutan</h3>
+        <p>Kami mendukung lingkungan melalui praktik ramah bumi setiap hari.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer data-aos="fade-up">
+    <p>&copy; 2025 Hotel Ocean Eyes.</p>
+  </footer>
+
+  <!-- AOS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+  </script>
+</body>
+</html>

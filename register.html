@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register | Hotel Ocean Eyes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: url('hotel_lobby.jpg') center/cover no-repeat;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 0;
+    }
+    .container {
+      position: relative;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 40px;
+      width: 90%;
+      max-width: 450px;
+      z-index: 1;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    }
+    h1 {
+      text-align: center;
+      color: #fff;
+      font-family: 'Pacifico', cursive;
+      margin-bottom: 30px;
+    }
+    form label {
+      display: block;
+      margin-bottom: 6px;
+      color: #fff;
+      font-weight: 600;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      margin-bottom: 15px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(to right, #004d73, #00bcd4);
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    button:hover {
+      background: linear-gradient(to right, #00bcd4, #004d73);
+      transform: scale(1.03);
+    }
+    .btn-secondary {
+      display: block;
+      margin-top: 15px;
+      text-align: center;
+      color: #ffd700;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .btn-secondary:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Daftar Akun</h1>
+    <form action="#" method="post">
+      <label>Nama Lengkap:</label>
+      <input type="text" name="nama" required />
+      <label>Email:</label>
+      <input type="email" name="email" required />
+      <label>Username:</label>
+      <input type="text" name="username" required />
+      <label>Password:</label>
+      <input type="password" name="password" required />
+      <label>Daftar Sebagai:</label>
+      <select name="role" required>
+        <option value="">Pilih</option>
+        <option value="user">User</option>
+        <option value="admin">Resepsionis/Admin</option>
+      </select>
+      <button type="submit">Daftar</button>
+    </form>
+    <a href="login.html" class="btn-secondary">Sudah punya akun? Login</a>
+  </div>
+</body>
+</html>

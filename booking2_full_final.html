@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Booking Hotel | Ocean Eyes Gandrungmangu</title>
+
+  <!-- Google Fonts dan AOS -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #e0f7fa, #ffffff);
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(to right, #004d73, #007da9);
+      color: white;
+    }
+
+    header h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 36px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      color: #004d73;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-top: 15px;
+      display: block;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(to right, #004d73, #00bcd4);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(to right, #00bcd4, #004d73);
+      transform: scale(1.03);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    ul#bookingList {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul#bookingList li {
+      background: #f0f0f0;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-left: 5px solid #007da9;
+      border-radius: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #004d73;
+      color: white;
+      margin-top: 60px;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #cetakSection, #cetakSection * {
+        visibility: visible;
+      }
+      #cetakSection {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+      }
+      button {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header data-aos="fade-down">
+    <h1>Hotel Ocean Eyes Gandrungmangu</h1>
+    <p>Form Login & Booking Penginapan</p>
+  </header>
+
+  <div class="container">
+    <div id="loginSection" class="card" data-aos="fade-up">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <label>Username:</label>
+        <input type="text" id="username" required>
+        <label>Password:</label>
+        <input type="password" id="password" required>
+        <label>Login Sebagai:</label>
+        <select id="role" required>
+          <option value="">-- Pilih --</option>
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+        <button type="submit">Login</button>
+      </form>
+    </div>
+
+    <div id="bookingSection" class="card hidden" data-aos="fade-up">
+      <h2>Form Booking</h2>
+      <form id="bookingForm">
+        <label>Nama:</label>
+        <input type="text" id="nama" required>
+        <label>Alamat:</label>
+        <input type="text" id="alamat" required>
+        <label>Check-in:</label>
+        <input type="date" id="checkin" required>
+        <label>Check-out:</label>
+        <input type="date" id="checkout" required>
+        <label>Tipe Kamar:</label>
+        <select id="tipeKamar" required>
+          <option value="">-- Pilih Kamar --</option>
+          <option value="Standard">Standard</option>
+          <option value="Deluxe">Deluxe</option>
+          <option value="Suite">Suite</option>
+        </select>
+        <label>Kapasitas Orang:</label>
+        <select id="kapasitas" required>
+          <option value="">-- Pilih Kapasitas --</option>
+          <option value="1">1 Orang</option>
+          <option value="2">2 Orang</option>
+          <option value="3">3 Orang</option>
+          <option value="4">4 Orang</option>
+        </select>
+        <label>Range Harga:</label>
+        <select id="harga" required>
+          <option value="">-- Pilih Harga --</option>
+          <option value="500000">Di bawah Rp 500.000</option>
+          <option value="500000-1000000">Rp 500.000 - Rp 1.000.000</option>
+          <option value="1000000-1500000">Rp 1.000.000 - Rp 1.500.000</option>
+          <option value="1500000+">Di atas Rp 1.500.000</option>
+        </select>
+        <label>Metode Pembayaran:</label>
+        <div id="infoPembayaran" style="margin: 10px 0; font-weight: bold; color: #004d73;"></div>
+        <select id="metodePembayaran" required>
+          <option value="">-- Pilih Metode --</option>
+          <option value="Transfer Bank">Transfer Bank</option>
+          <option value="E-Wallet">E-Wallet</option>
+          <option value="Bayar di Tempat">Bayar di Tempat</option>
+        </select>
+        <div id="buktiPembayaranGroup" style="display:none;">
+          <label>Upload Bukti Pembayaran:</label>
+          <input type="file" id="buktiPembayaran" accept="image/*" />
+          <div id="previewBukti" style="margin-top:10px;"></div>
+        </div>
+        <button type="submit">Booking</button>
+      </form>
+    </div>
+
+    <div id="cetakSection" class="card hidden" data-aos="fade-up">
+      <h2>Bukti Booking Anda</h2>
+      <div id="detailBooking"></div>
+      <button onclick="window.print()">Cetak Bukti Booking</button>
+    </div>
+
+    <div id="dashboardAdmin" class="card hidden" data-aos="fade-up">
+      <h2>Data Booking (Admin)</h2>
+      <ul id="bookingList"></ul>
+      <button id="clearBtn">Hapus Semua Booking</button>
+    </div>
+
+    <button id="logoutBtn" class="hidden">Logout</button>
+  </div>
+
+  <footer>&copy; 2025 Hotel Ocean Eyes</footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    const metodeSelect = document.getElementById("metodePembayaran");
+    const buktiGroup = document.getElementById("buktiPembayaranGroup");
+    const buktiInput = document.getElementById("buktiPembayaran");
+    const preview = document.getElementById("previewBukti");
+    const infoPembayaran = document.getElementById("infoPembayaran");
+
+    metodeSelect.addEventListener("change", function () {
+      const metode = this.value;
+      if (metode === "Transfer Bank") {
+        buktiGroup.style.display = "block";
+        infoPembayaran.textContent = "No. Rekening BCA: 1234567890 a.n Hotel Ocean Eyes";
+      } else if (metode === "E-Wallet") {
+        buktiGroup.style.display = "block";
+        infoPembayaran.textContent = "No. Dana/Gopay: 0856-2786-0927 a.n Hotel Ocean Eyes";
+      } else {
+        buktiGroup.style.display = "none";
+        preview.innerHTML = "";
+        buktiInput.value = null;
+        infoPembayaran.textContent = "";
+      }
+    });
+
+    buktiInput.addEventListener("change", function () {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          preview.innerHTML = `<img src="\${e.target.result}" alt="Bukti" style="max-width:100%; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.2); margin-top:10px;">`;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const role = document.getElementById('role').value;
+      sessionStorage.setItem('role', role);
+      document.getElementById('loginSection').classList.add('hidden');
+      document.getElementById('bookingSection').classList.remove('hidden');
+      document.getElementById('logoutBtn').classList.remove('hidden');
+      if (role === 'admin') {
+        document.getElementById('dashboardAdmin').classList.remove('hidden');
+        document.getElementById('clearBtn').classList.remove('hidden');
+        tampilkanDataAdmin();
+      }
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const role = sessionStorage.getItem('role');
+      const booking = {
+        nama: document.getElementById('nama').value,
+        email: document.getElementById('alamat').value,
+        checkin: document.getElementById('checkin').value,
+        checkout: document.getElementById('checkout').value,
+        tipeKamar: document.getElementById('tipeKamar').value,
+        kapasitas: document.getElementById('kapasitas').value,
+        harga: document.getElementById('harga').value,
+        metodePembayaran: document.getElementById('metodePembayaran').value,
+        role: role
+      };
+
+      let semuaBooking = JSON.parse(localStorage.getItem('semuaBooking')) || [];
+      semuaBooking.push(booking);
+      localStorage.setItem('semuaBooking', JSON.stringify(semuaBooking));
+
+      alert('Booking berhasil!');
+      document.getElementById('bookingForm').reset();
+      tampilkanDetailBooking(booking);
+      if (role === 'admin') tampilkanDataAdmin();
+    });
+
+    function tampilkanDetailBooking(booking) {
+      const detailDiv = document.getElementById('detailBooking');
+      detailDiv.innerHTML = `
+        <p><strong>Nama:</strong> \${booking.nama}</p>
+        <p><strong>Alamat:</strong> \${booking.email}</p>
+        <p><strong>Check-in:</strong> \${booking.checkin}</p>
+        <p><strong>Check-out:</strong> \${booking.checkout}</p>
+        <p><strong>Tipe Kamar:</strong> \${booking.tipeKamar}</p>
+        <p><strong>Kapasitas:</strong> \${booking.kapasitas} orang</p>
+        <p><strong>Harga:</strong> Rp \${booking.harga}</p>
+        <p><strong>Metode Pembayaran:</strong> \${booking.metodePembayaran}</p>
+      `;
+      document.getElementById('cetakSection').classList.remove('hidden');
+    }
+
+    function tampilkanDataAdmin() {
+      const semuaBooking = JSON.parse(localStorage.getItem('semuaBooking')) || [];
+      const list = document.getElementById('bookingList');
+      list.innerHTML = "";
+      semuaBooking.forEach((b, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <strong>\${b.nama}</strong> (\${b.role})<br>
+          \${b.email}, \${b.checkin} s/d \${b.checkout}<br>
+          Kamar: \${b.tipeKamar}, \${b.kapasitas} org, Rp \${b.harga}<br>
+          Metode: \${b.metodePembayaran}<br>
+          <button onclick="cetakDariAdmin(\${index})">Lihat & Cetak</button>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    function cetakDariAdmin(index) {
+      const semuaBooking = JSON.parse(localStorage.getItem('semuaBooking')) || [];
+      const booking = semuaBooking[index];
+      tampilkanDetailBooking(booking);
+      window.scrollTo(0, document.getElementById('cetakSection').offsetTop);
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      sessionStorage.clear();
+      location.reload();
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      if (confirm("Yakin ingin menghapus semua data booking?")) {
+        localStorage.removeItem('semuaBooking');
+        tampilkanDataAdmin();
+        alert("Data booking berhasil dihapus.");
+      }
+    });
+  </script>
+</body>
+</html>
